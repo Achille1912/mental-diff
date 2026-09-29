@@ -2,8 +2,6 @@
 title: On Note Taking
 date: 2026-09-20
 math: true
-tags:
-  - eng
 ---
 ## Notes as effort
 

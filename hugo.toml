@@ -7,7 +7,6 @@ enableRobotsTXT = true
 ignoreFiles = ["_templates"]
 
 [taxonomies]
-  tag = "tags"
 
 # Il sito portfolio è un repository separato.
 [params]

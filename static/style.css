@@ -58,7 +58,7 @@ header h1 a { text-decoration: none; display: inline-flex; align-items: center; 
 
 /* Foto profilo GitHub al posto dell'icona: quadrata in origine, la
    rendiamo tonda. Il nome "Mental Diff" resta testo vero (site.Title). */
-header .logo-icon { height: 1.9rem; width: 1.9rem; object-fit: cover; border-radius: 50%; display: block; }
+header .logo-icon { height: 1.9rem; width: 1.9rem; object-fit: cover; border-radius: 20%; display: block; position: relative; top: 0.08em; }
 
 /* Header compresso nella pagina del singolo articolo: il titolo del post
    deve comparire subito, non dopo un blocco di intestazione intero. */
@@ -113,7 +113,6 @@ main > section > h2 { font-size: 1.8em; margin: 0 0 1.2rem; }
 .post-list { list-style: none; }
 .post-list li { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 0.9rem; }
 .post-list .post-date { font-size: small; color: var(--content-secondary); white-space: nowrap; padding-top: 0.1rem; }
-.post-list .post-tags { font-size: small; color: var(--content-secondary); margin-top: 0.15rem; }
 
 /* POST */
 .post-meta { color: var(--content-secondary); font-size: small; margin-bottom: 2rem; }

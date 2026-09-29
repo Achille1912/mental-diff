@@ -10,11 +10,6 @@
           <li>
             <div>
               <a href="{{ .RelPermalink }}">{{ with .Params.title_en }}{{ . }}{{ else }}{{ .Title }}{{ end }}</a>
-              {{ with .Params.tags }}
-                <div class="post-tags">
-                  {{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ "tags/" | relURL }}{{ $t | urlize }}/">{{ $t }}</a>{{ end }}
-                </div>
-              {{ end }}
             </div>
             <span class="post-date">{{ .Date.Format "2 Jan 2006" }}</span>
           </li>
