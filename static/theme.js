@@ -11,7 +11,10 @@
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('theme', theme);
     var btn = document.getElementById('theme-toggle');
-    if (btn) btn.textContent = theme === 'light' ? 'dark' : 'light';
+    if (btn) {
+      btn.textContent = theme === 'light' ? 'dark' : 'light';
+      btn.setAttribute('aria-label', 'Switch to ' + btn.textContent + ' theme');
+    }
   }
 
   document.addEventListener('DOMContentLoaded', function () {

@@ -1,5 +1,5 @@
 baseURL = "https://mentaldiff.achillecannavale.dev/"
-languageCode = "it"
+languageCode = "en"
 title = "Mental Diff"
 enableRobotsTXT = true
 
@@ -10,6 +10,7 @@ ignoreFiles = ["_templates"]
 
 # Il sito portfolio è un repository separato.
 [params]
+  description = "Notes on AI, robotics and learning in public, by Achille Cannavale."
   portfolioURL = "https://achillecannavale.dev/"
 
 [outputs]

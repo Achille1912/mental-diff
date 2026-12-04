@@ -2,7 +2,7 @@
 
 {{ define "main" }}
   <main>
-    <h2 style="margin-top:0">{{ with .Params.title_en }}{{ . }}{{ else }}{{ .Title }}{{ end }}</h2>
+    <h1 class="post-title">{{ with .Params.title_en }}{{ . }}{{ else }}{{ .Title }}{{ end }}</h1>
     <p class="post-meta">
       {{ .Date.Format "2 January 2006" }} &middot; {{ .ReadingTime }} min
     </p>

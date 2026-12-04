@@ -7,6 +7,10 @@
   <title>{{ block "title" . }}{{ .Title }}{{ end }}</title>
   <link rel="icon" href="{{ "favicon.ico" | relURL }}">
   <link rel="icon" type="image/jpeg" href="{{ "avatar.jpg" | relURL }}">
+  {{- $desc := site.Params.description -}}
+  {{- if .IsPage }}{{ $desc = .Description | default (.Summary | plainify | htmlUnescape | truncate 160) }}{{ end }}
+  <meta name="description" content="{{ $desc }}">
+  <meta property="og:description" content="{{ $desc }}">
   <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
   <meta property="og:title" content="{{ .Title }}">
   <meta property="og:url" content="{{ .Permalink }}">
@@ -22,10 +26,11 @@
 <div class="container">
 
   <header{{ if eq .Kind "page" }} class="compact"{{ end }}>
-    <h1><a href="{{ .Site.Home.RelPermalink }}"><img class="logo-icon" src="{{ "avatar.jpg" | relURL }}" alt="">{{ site.Title }}</a></h1>
+    {{- /* Nei post l'h1 è il titolo dell'articolo, il nome del sito scende a testo. */}}
+    {{ if eq .Kind "page" }}<p class="site-title"><a href="{{ .Site.Home.RelPermalink }}"><img class="logo-icon" src="{{ "avatar.jpg" | relURL }}" alt="">{{ site.Title }}</a></p>{{ else }}<h1 class="site-title"><a href="{{ .Site.Home.RelPermalink }}"><img class="logo-icon" src="{{ "avatar.jpg" | relURL }}" alt="">{{ site.Title }}</a></h1>{{ end }}
     <p class="tagline">Hug the complexity</p>
-    <nav class="menu">
-      <a href="{{ .Site.Home.RelPermalink }}" class="active">blog</a>
+    <nav class="menu" aria-label="Main">
+      <a href="{{ .Site.Home.RelPermalink }}" class="active"{{ if .IsHome }} aria-current="page"{{ end }}>blog</a>
       <a href="{{ site.Params.portfolioURL }}">portfolio</a>
       <a href="{{ site.Params.portfolioURL }}#contact">contact</a>
       <a href="https://github.com/achille1912" target="_blank" rel="noopener">github</a>

@@ -13,7 +13,21 @@
   {{- $w = index $m 2 -}}
   {{- $h = index $m 3 -}}
 {{- end -}}
+{{- /* Le immagini raster del bundle diventano WebP (più leggere); senza misure
+   da Obsidian usa quelle reali, così la pagina non salta mentre carica. */ -}}
+{{- $src := .Destination -}}
+{{- with .Page.Resources.Get .Destination -}}
+  {{- if in (slice "image/png" "image/jpeg") .MediaType.Type -}}
+    {{- $img := .Process "webp q85" -}}
+    {{- $src = $img.RelPermalink -}}
+    {{- if not $w }}{{ $w = $img.Width }}{{ $h = $img.Height }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- $attrs := printf ` loading="lazy" decoding="async"` -}}
+{{- with $w }}{{ $attrs = printf `%s width="%v"` $attrs . }}{{ end -}}
+{{- with $h }}{{ $attrs = printf `%s height="%v"` $attrs . }}{{ end -}}
+{{- with .Title }}{{ $attrs = printf `%s title="%s"` $attrs . }}{{ end -}}
 {{- /* La descrizione (alt) diventa anche didascalia visibile; in quel caso l'alt
    dell'<img> resta vuoto per non far leggere il testo due volte ai lettori di schermo. */ -}}
-{{- if $alt -}}<figure><img src="{{ .Destination | safeURL }}" alt=""{{ with $w }} width="{{ . }}"{{ end }}{{ with $h }} height="{{ . }}"{{ end }}{{ with .Title }} title="{{ . }}"{{ end }}><figcaption>{{ $alt }}</figcaption></figure>
-{{- else -}}<img src="{{ .Destination | safeURL }}" alt=""{{ with $w }} width="{{ . }}"{{ end }}{{ with $h }} height="{{ . }}"{{ end }}{{ with .Title }} title="{{ . }}"{{ end }}>{{- end -}}
+{{- if $alt -}}<figure><img src="{{ $src | safeURL }}" alt=""{{ $attrs | safeHTMLAttr }}><figcaption>{{ $alt }}</figcaption></figure>
+{{- else -}}<img src="{{ $src | safeURL }}" alt=""{{ $attrs | safeHTMLAttr }}>{{- end -}}
