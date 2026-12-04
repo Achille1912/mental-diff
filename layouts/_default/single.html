@@ -12,9 +12,9 @@
     </article>
 
     {{ if .Params.math }}
-      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-      <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-      <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+      <link rel="stylesheet" href="{{ "katex/" | relURL }}katex.min.css">
+      <script defer src="{{ "katex/" | relURL }}katex.min.js"></script>
+      <script defer src="{{ "katex/" | relURL }}contrib/auto-render.min.js"
         onload="renderMathInElement(document.querySelector('.post-body'), {
           delimiters: [
             {left: '$$', right: '$$', display: true},
@@ -32,56 +32,5 @@
       {{ end }}
     </nav>
 
-    <section id="comment-form">
-      <h3 style="margin-top:0">Leave a comment</h3>
-      <p class="secondary" style="margin-bottom:1rem">Sent privately to me by email, not published anywhere.</p>
-      <form id="cf">
-        <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
-        <input type="hidden" name="subject" value="New comment on: {{ with .Params.title_en }}{{ . }}{{ else }}{{ .Title }}{{ end }}">
-        <input type="hidden" name="from_name" value="Mental Diff comment form">
-        <input type="hidden" name="page_url" value="{{ .Permalink }}">
-        <input type="text" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-        <input type="text" name="name" placeholder="Name (optional)">
-        <input type="email" name="email" placeholder="Email (optional, if you want a reply)">
-        <textarea name="message" placeholder="Your comment" required rows="4"></textarea>
-        <button type="submit">Send</button>
-        <p id="cf-status" class="secondary" style="display:none"></p>
-      </form>
-      <script>
-        (function () {
-          var form = document.getElementById('cf');
-          var status = document.getElementById('cf-status');
-          form.addEventListener('submit', function (e) {
-            e.preventDefault();
-            var btn = form.querySelector('button');
-            btn.disabled = true;
-            btn.textContent = 'Sending…';
-            fetch('https://api.web3forms.com/submit', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-              body: JSON.stringify(Object.fromEntries(new FormData(form)))
-            })
-              .then(function (r) { return r.json(); })
-              .then(function (data) {
-                status.style.display = 'block';
-                if (data.success) {
-                  status.textContent = 'Thanks, sent!';
-                  form.reset();
-                } else {
-                  status.textContent = 'Something went wrong, please try again.';
-                }
-              })
-              .catch(function () {
-                status.style.display = 'block';
-                status.textContent = 'Something went wrong, please try again.';
-              })
-              .finally(function () {
-                btn.disabled = false;
-                btn.textContent = 'Send';
-              });
-          });
-        })();
-      </script>
-    </section>
   </main>
 {{ end }}

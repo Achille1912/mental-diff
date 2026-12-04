@@ -1,7 +1,7 @@
 ---
 title: On Note Taking
 date: 2026-09-20
-math: true
+math: false
 ---
 ## Notes as effort
 
