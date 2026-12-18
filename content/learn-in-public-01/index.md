@@ -1,6 +1,7 @@
 ---
 title: "Learn in Public: 01"
 date: 2026-08-27
+description: "Why I started a blog: to improve my English, to keep studying in a field that changes every month, and to learn in public."
 ---
 
 ## Presentation

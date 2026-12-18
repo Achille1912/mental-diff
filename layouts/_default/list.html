@@ -10,6 +10,7 @@
           <li>
             <div>
               <a href="{{ .RelPermalink }}">{{ with .Params.title_en }}{{ . }}{{ else }}{{ .Title }}{{ end }}</a>
+              {{ with .Description }}<p class="post-excerpt">{{ . }}</p>{{ end }}
             </div>
             <span class="post-date">{{ .Date.Format "2 Jan 2006" }}</span>
           </li>

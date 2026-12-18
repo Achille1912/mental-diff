@@ -118,6 +118,22 @@ main > section > h2 { font-size: 1.8em; margin: 0 0 1.2rem; }
 
 /* POST */
 .post-meta { color: var(--content-secondary); font-size: small; margin-bottom: 2rem; }
+.post-lede { font-size: 1.15em; line-height: 1.55; color: var(--content-secondary); margin: -0.6rem 0 1rem; }
+.post-excerpt { color: var(--content-secondary); font-size: 0.95em; line-height: 1.5; margin: 0.2rem 0 0; }
+
+/* INDICE: nascosto finché accanto al testo non c'è spazio (780px di colonna + 2 × 260px). */
+.post { position: relative; }
+.toc { display: none; }
+@media (min-width: 1320px) {
+  .toc { display: block; position: absolute; top: 0; bottom: 0; left: calc(100% + 2.5rem); width: 220px; }
+  .toc-inner { position: sticky; top: 2rem; border-left: 1px solid var(--code-border); padding-left: 1rem; font-size: small; line-height: 1.45; }
+  .toc-title { color: var(--content-secondary); margin-bottom: 0.6rem; }
+  .toc ul { list-style: none; }
+  .toc li { margin-bottom: 0.5rem; }
+  .toc ul ul { margin: 0.5rem 0 0 0.8rem; }
+  .toc a { color: var(--content-secondary); text-decoration: none; }
+  .toc a:hover { color: var(--content-primary); }
+}
 
 .post-body { text-align: justify; hyphens: auto; }
 .post-body pre, .post-body code { text-align: left; hyphens: none; }

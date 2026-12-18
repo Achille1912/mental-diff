@@ -1,6 +1,7 @@
 ---
 title: On Note Taking
 date: 2026-09-20
+description: "From colourful notebooks and LaTeX notes to an Obsidian digital garden, and why the effort you put into notes is what makes them stick."
 math: false
 ---
 ## Notes as effort

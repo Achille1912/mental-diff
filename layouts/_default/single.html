@@ -1,11 +1,22 @@
 {{ define "title" }}{{ .Title }} — {{ site.Title }}{{ end }}
 
 {{ define "main" }}
-  <main>
+  <main class="post">
     <h1 class="post-title">{{ with .Params.title_en }}{{ . }}{{ else }}{{ .Title }}{{ end }}</h1>
+    {{ with .Description }}<p class="post-lede">{{ . }}</p>{{ end }}
     <p class="post-meta">
       {{ .Date.Format "2 January 2006" }} &middot; {{ .ReadingTime }} min
     </p>
+
+    {{- /* Indice solo per post con almeno 3 sezioni; il CSS lo mostra a lato su schermi larghi. */}}
+    {{ if ge (len .Fragments.Identifiers) 3 }}
+    <aside class="toc" aria-label="Contents">
+      <div class="toc-inner">
+        <p class="toc-title">Contents</p>
+        {{ .TableOfContents }}
+      </div>
+    </aside>
+    {{ end }}
 
     <article class="post-body">
       {{ .Content }}
